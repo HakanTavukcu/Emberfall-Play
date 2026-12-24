@@ -866,7 +866,7 @@ return{fx:[...new Set(fx.map(k=>({tk:"recruit tickets",gt:"golden tickets",cr:"c
 function keepRaw(){try{const o=JSON.parse(RAW0),L=(JSON.parse(localStorage.getItem(BK))||[]).filter(q=>q&&q.s);if(L.some(q=>q.s==RAW0))return;L.unshift({id:"raw|"+Date.now(),w:"Before the repair",n:Date.now(),m:{bt:+o.bt||0,h:Object.keys(o.hs||{}).length,g:Math.floor(+o.gold||0),t:+o.pt||0},s:RAW0});while(L.length>5)L.pop();localStorage.setItem(BK,JSON.stringify(L))}catch(e){}}
 const KEY="heroes-of-the-keep-v1",fresh=()=>{const n=Date.now();return{gold:600,gems:600,pity:0,hs:{0:{n:1,lv:1},3:{n:1,lv:1}},b:[1,0,1,1],t:n,ct:[n-3e5,n-3e5,n-3e5,n-3e5],bk:[0,0,0,0],ca:[0,0,0,0],d:0,f:null}};
 let st,cur="village",F=0;
-var SVER=2,GVER="61",BK="emberfall-backups",SYK="emberfall-sync",CLD={s:"off",ok:0,busy:0,t:0,rv:-1,hold:0,act:0,at:0};
+var SVER=2,GVER="62",BK="emberfall-backups",SYK="emberfall-sync",CLD={s:"off",ok:0,busy:0,t:0,rv:-1,hold:0,act:0,at:0};
 let RAW0=null,NOSV=0,LASTJ=null,SVBAD=0;try{RAW0=localStorage.getItem(KEY);st=JSON.parse(RAW0)}catch(e){st=RAW0?{}:null}
 LASTJ=RAW0;let LOADFX=null;try{if(st)fzReg(st,1)}catch(e){}if(st!=null){let R;try{R=repair(st,1)}catch(e){R={bad:"it could not be checked"}}if(R.bad){try{localStorage.setItem(KEY+"-damaged",RAW0)}catch(e){}st=null;let B=[];try{B=JSON.parse(localStorage.getItem(BK))||[]}catch(e){}for(const q of Array.isArray(B)?B:[]){let o=null;try{o=JSON.parse(q.s);fzReg(o,1);if(repair(o,1).bad)o=null}catch(e){o=null}if(o){st=o;LOADFX="Your save could not be read, so your newest backup was opened: stage "+(o.bt||0)+", "+Object.keys(o.hs).length+" heroes.";break}}if(!st){try{fzReg(null,1)}catch(e){}LOADFX="Your save could not be read and there was no backup, so a new game was started. A copy of the old save was kept in this browser."}}else if(R.fx.length){LOADFX="Some damaged save data was repaired: "+R.fx.join(", ")+".";keepRaw()}}
 st=st||fresh();const PT0=st.pt||0;while(st.b.length<4)st.b.push(1);if(!st.ct){const n=st.t||Date.now();st.ct=[n,n,n,n]}
@@ -1331,8 +1331,6 @@ VLT=Date.now();VLOG=t.replace("{A}",nm(v.a)).replace("{B}",nm(v.b)).replace("{P}
 const NOTE=t=>{if(t==".")return 0;if(t=="-")return -1;const m=t.match(/^([A-G])(#|b)?(\d)$/);return 12*(+m[3]+1)+{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]=="#"?1:m[2]=="b"?-1:0)},
 PAT=s=>s.trim().split(/\s+/).map(NOTE),
 TRK={
-forge:{bpm:92,v:[{w:"triangle",g:.04,e:"p",s:PAT("E4 - - - G4 - - - A4 - B4 - - - - - D5 - B4 - A4 - G4 - F#4 - - - E4 - - -")},{w:"sine",g:.06,e:"pad",s:PAT("E2 - - - - - - - - - - - - - - - C2 - - - - - - - D2 - - - - - - -")}],p:[{k:"clink",s:[1,0,0,0,0,0,1,0]},{k:"thud",s:[0,0,0,0,1,0,0,0]}]},
-castle:{bpm:80,v:[{w:"triangle",g:.045,e:"p",s:PAT("C5 - E5 - G5 - E5 D5 C5 - D5 - E5 - - - F5 - E5 - D5 - C5 B4 C5 - - - G4 - - -")},{w:"sine",g:.05,e:"pad",s:PAT("C3 - - - - - - - A2 - - - - - - - F2 - - - - - - - G2 - - - - - - -")},{w:"sine",g:.022,e:"pad",s:PAT("G3 - - - - - - - E3 - - - - - - - C3 - - - - - - - D3 - - - - - - -")}]},
 merchant:{bpm:66,lp:3200,wet:.62,v:[
  {w:"pluck",b:.5,g:.07,tr:1,s:PAT("D4 Eb4 F#4 - G4 F#4 Eb4 - D4 - - - A4 Bb4 A4 G4 F#4 - G4 - F#4 Eb4 D4 - C4 D4 Eb4 - D4 - - - D5 - C5 Bb4 A4 - Bb4 A4 G4 - F#4 - G4 F#4 Eb4 - F#4 - Eb4 D4 C4 - D4 - - - - - - - - -")},
  {w:"sine",g:.05,e:"pad",s:PAT("D2 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - D2 - - - - - - - - - - - - - - - C2 - - - - - - - - - - - - - - -")},
@@ -1391,6 +1389,32 @@ TRK.trav={bpm:86,m:6,lp:3600,wet:.62,song:1,v:[{w:"flute",g:.036,s:ML(m)},{w:"ha
 // village stories: a warm little waltz in F
 {const m="A4 - C5 - F5 - | E5 - - D5 C5 - | D5 - F5 - A5 - | G5 - F5 - D5 - | C5 - F5 - A5 - | C6 - - A5 G5 - | F5 - D5 - G5 - | E5 - - - - . | D5 - F5 - Bb5 - | G5 - E5 - C5 - | A5 - F5 - C5 - | D5 - - - F5 - | Bb4 - D5 - G5 - | E5 - G5 - E5 - | F5 - - - C5 - | A4 - - - - .",c=B("F C Dm Bb F Am Bb C Bb C F Dm Gm C F F");
 TRK.tale={bpm:122,m:6,wz:1,lp:4200,wet:.46,song:1,v:[{w:"flute",g:.038,s:ML(m)},{w:"lute",g:.085,pan:-.25,s:c.flatMap(k=>[k[0],-1,0,0,0,0])},{w:"harp",g:.05,pan:.3,s:c.flatMap(k=>[0,0,k[2][1],0,k[2][2],0])},{w:"lute",g:.036,pan:-.35,s:c.flatMap(k=>[0,0,k[2],0,k[2],0])}],p:[{k:"frame2",s:[1,0,0,0,0,0]}]}}}
+// ---------- forge and keep: the old melodies, grown into full tunes for lute, flute, harp and concertina ----------
+{const ML=s=>PAT(s.replace(/\|/g," ")),Z=n=>Array(n).fill(0),
+C={Em:[40,47,[55,59,64]],G:[43,50,[55,59,62]],D:[50,45,[57,62,66]],Cc:[48,43,[55,60,64]],C:[48,43,[55,60,64]],F:[41,48,[57,60,65]],Am:[45,52,[57,60,64]],Dm:[50,45,[57,62,65]],G7:[43,50,[53,59,62]]},B=s=>s.trim().split(/\s+/).map(k=>C[k]);
+// forge: a work song in E, 32 bars. The bellows riff, the song, the high part, the riff again, the song with everybody
+{const r="E3 . E3 G3 . A3 B3 . | D4 - B3 - A3 - G3 - | E3 . E3 G3 . A3 B3 . | A3 - G3 - F#3 - D3 -",
+a="E4 - - G4 - - A4 - | B4 - - - - - A4 B4 | D5 - B4 - A4 - G4 - | F#4 - - - D4 - - - | E4 - - G4 - - A4 - | B4 - - - - - A4 B4 | D5 - B4 - A4 G4 F#4 - | E4 - - - - - . .",
+b="G4 - - B4 - - D5 - | E5 - - - D5 - B4 - | C5 - - E5 - - D5 C5 | B4 - - - - - A4 B4 | G4 - - B4 - - D5 - | E5 - F#5 - G5 - E5 - | D5 - B4 - A4 - F#4 - | E4 - - - - - . .",
+kr="Em G Em D",ka="Em Em G D Em Em G Em",kb="G Em C G G Em D Em",c=B([kr,ka,kb,kr,ka].join(" ")),sec=i=>i<4?0:i<12?1:i<20?2:i<24?3:4,D=f=>c.flatMap((_,i)=>f(sec(i),i));
+TRK.forge={bpm:116,m:8,lp:4400,wet:.32,song:1,v:[
+{w:"lute",g:.14,pan:-.1,s:[...ML(r),...ML(a),...Z(64),...ML(r),...ML(a)]},
+{w:"conc",g:.015,pan:.25,s:[...Z(32+64),...ML(b),...Z(32),...ML(a)]},
+{w:"flute",g:.034,pan:.15,s:[...Z(32+64+64+32),...ML(a).map(n=>n>0?n+12:n)]},
+{w:"lute",g:.09,pan:-.3,s:c.flatMap((k,i)=>sec(i)%3==0?[k[0],-1,-1,-1,-1,-1,-1,-1]:[k[0],-1,-1,0,k[1],-1,k[0],0])},
+{w:"lute",g:.05,pan:.35,s:c.flatMap((k,i)=>sec(i)%3==0?Z(8):[0,0,k[2],0,0,0,k[2],0])}],
+p:[{k:"anvil",s:D((s,i)=>s%3==0?[0,0,1,0,0,0,1,0]:[0,0,0,0,1,0,0,0])},{k:"frame",s:D((s,i)=>[1,0,0,s==4||s==2?1:0,0,0,0,0])},{k:"frame2",s:D((s,i)=>s%3==0?Z(8):[0,0,0,0,0,0,1,i%4==3?1:0])}]}}
+// keep: a slow court dance in C, 32 bars. The harp alone, the flute, the thoughtful part, all together
+{const a="C5 - E5 - G5 - E5 D5 | C5 - D5 - E5 - - - | F5 - E5 - D5 - C5 B4 | C5 - - - G4 - - - | C5 - E5 - G5 - E5 D5 | A5 - G5 - F5 - E5 - | D5 - E5 F5 D5 - B4 - | C5 - - - - - . .",
+b="A4 - - - C5 - E5 - | D5 - - C5 B4 - G4 - | A4 - C5 - F5 - E5 D5 | E5 - - - - - . . | A5 - - G5 F5 - A5 - | G5 - - F5 E5 - C5 - | F5 - E5 - D5 - E5 F5 | D5 - - - G5 - - -",
+ka="C Am F C C F G C",kb="Am G F C F C Dm G",c=B([ka,ka,kb,ka].join(" ")),q=i=>i>>3;
+TRK.castle={bpm:104,m:8,lp:4400,wet:.46,song:1,v:[
+{w:"harp",g:.12,pan:.15,s:[...ML(a),...Z(128),...ML(a)]},
+{w:"flute",g:.045,pan:-.05,s:[...Z(64),...ML(a),...ML(b),...ML(a)]},
+{w:"harp",g:.07,pan:.35,s:c.flatMap((k,i)=>q(i)==0?(i%8==3?[0,0,k[2][0],k[2][1],0,0,k[2][1],k[2][2]]:i%8==7?[0,0,0,k[2][0],k[2][1],k[2][2],k[2][0]+12,0]:Z(8)):q(i)==3?[0,0,k[2][1],0,0,0,k[2][2],0]:[0,0,k[2][0],0,k[2][1],0,k[2][2],0])},
+{w:"lute",g:.095,pan:-.3,s:c.flatMap((k,i)=>q(i)==0?[k[0],-1,-1,-1,-1,-1,-1,-1]:[k[0],-1,-1,-1,k[1],-1,-1,-1])},
+{w:"lute",g:.04,pan:-.4,s:c.flatMap((k,i)=>q(i)==3?[0,0,k[2],0,0,0,k[2],0]:Z(8))}],
+p:[{k:"frame2",s:c.flatMap((_,i)=>q(i)==3?[1,0,0,0,0,0,1,0]:Z(8))}]}}}
 // ---------- village and battle: the old melodies, rebuilt for lute, flute, harp and drums ----------
 {const ML=s=>PAT(s.replace(/\|/g," ")),Z=n=>Array(n).fill(0),
 C={Dm:[50,45,[57,62,65]],C:[48,43,[55,60,64]],F:[53,48,[57,60,65]],Am:[45,52,[57,60,64]],G:[43,50,[55,59,62]],E:[40,47,[56,59,64]],Em:[40,47,[55,59,64]]},B=s=>s.trim().split(/\s+/).map(k=>C[k]);
@@ -1438,7 +1462,7 @@ if(k=="drip"){if(document.querySelector("#ov .evc[data-k=trav]"))for(let i=0;i<3
 
 // string sounds are prepared one at a time in the background, so opening the tavern never stutters
 let LUQ=null;function lwarm(){if(!LUQ){const q=new Set();[TRK.village,TRK.battle,...Object.values(TRK).filter(t=>t.song)].flatMap(t=>t.v).forEach(v=>{if(v.w=="lute"||v.w=="harp")v.s.flat().forEach(m=>{if(m>0)q.add(m+(v.w=="harp"?"h":"l"))})});LUQ=[...q].reverse()}const k=LUQ.pop();if(k)lubuf(parseInt(k),k.endsWith("h"))}
-function mdrum(k,t){const a=AX;if(k=="jing"||k=="clap"||k=="drip")return mperc(k,t);if(k=="frame"||k=="frame2"){const o=a.createOscillator(),g=a.createGain(),fl=a.createBiquadFilter();fl.type="lowpass";fl.frequency.value=500;o.type="sine";o.frequency.setValueAtTime(k=="frame"?120:170,t);o.frequency.exponentialRampToValueAtTime(70,t+.18);g.gain.value=0;g.gain.setValueAtTime(k=="frame"?.08:.04,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(fl);fl.connect(g);g.connect(MG);o.start(t);o.stop(t+.35);return}if(k=="timp"||k=="thud"||k=="drum"){const o=a.createOscillator(),g=a.createGain();g.gain.value=0;o.type="sine";o.frequency.setValueAtTime(k=="timp"?110:k=="drum"?150:90,t);o.frequency.exponentialRampToValueAtTime(45,t+.25);g.gain.setValueAtTime(k=="timp"?.12:.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g);g.connect(MG);o.start(t);o.stop(t+.4);return}
+function mdrum(k,t){const a=AX;if(k=="anvil"){const v=.8+Math.random()*.4;[[742,.020,.5],[2010,.013,.32],[3890,.007,.16]].forEach(([f,g0,dc])=>{const o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.value=f*(.997+Math.random()*.006);g.gain.value=0;g.gain.setValueAtTime(g0*v,t);g.gain.exponentialRampToValueAtTime(.0002,t+dc);o.connect(g);g.connect(MG);o.start(t);o.stop(t+dc+.02)});const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=mnoise();f.type="bandpass";f.frequency.value=3000;f.Q.value=.8;g.gain.value=0;g.gain.setValueAtTime(.05*v,t);g.gain.exponentialRampToValueAtTime(.0004,t+.03);s.connect(f);f.connect(g);g.connect(MG);s.start(t);s.stop(t+.05);return}if(k=="jing"||k=="clap"||k=="drip")return mperc(k,t);if(k=="frame"||k=="frame2"){const o=a.createOscillator(),g=a.createGain(),fl=a.createBiquadFilter();fl.type="lowpass";fl.frequency.value=500;o.type="sine";o.frequency.setValueAtTime(k=="frame"?120:170,t);o.frequency.exponentialRampToValueAtTime(70,t+.18);g.gain.value=0;g.gain.setValueAtTime(k=="frame"?.08:.04,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(fl);fl.connect(g);g.connect(MG);o.start(t);o.stop(t+.35);return}if(k=="timp"||k=="thud"||k=="drum"){const o=a.createOscillator(),g=a.createGain();g.gain.value=0;o.type="sine";o.frequency.setValueAtTime(k=="timp"?110:k=="drum"?150:90,t);o.frequency.exponentialRampToValueAtTime(45,t+.25);g.gain.setValueAtTime(k=="timp"?.12:.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g);g.connect(MG);o.start(t);o.stop(t+.4);return}
 if(k=="clink"){[2093,3136].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();g.gain.value=0;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.03/(i+1),t);g.gain.exponentialRampToValueAtTime(.0005,t+.12);o.connect(g);g.connect(MG);o.start(t);o.stop(t+.15)});return}
 if(!NB){NB=a.createBuffer(1,a.sampleRate*.3,a.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
 const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();g.gain.value=0;s.buffer=NB;f.type=k=="tamb"?"highpass":"bandpass";f.frequency.value=k=="tamb"?6000:1800;g.gain.setValueAtTime(k=="tamb"?.025:.05,t);g.gain.exponentialRampToValueAtTime(.001,t+(k=="tamb"?.06:.14));s.connect(f);f.connect(g);g.connect(MG);s.start(t);s.stop(t+.2)}
